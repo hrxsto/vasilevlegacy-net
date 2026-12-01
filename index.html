@@ -1,18 +1,31 @@
 <!DOCTYPE html>
 <!--
-  PROTOTIPO — portal principal de VasilevLegacy. vasilevlegacy.net (fase 1).
-  Casa de marca: presenta el proyecto familiar (Vasil y Hristo Vasilev,
-  Consultores Independientes de Immunotec) y reparte el tráfico hacia las dos
-  landings personales y su WhatsApp. El portal no vende y no promete ingresos
-  ni salud; el detalle del producto y del negocio vive en las landings.
-  Estructura según docs/PORTAL_STRUCTURE.md (Immunotec_Analysis, 2026-11-27).
-  Decisiones tomadas como valores por defecto (pendientes de confirmar):
-  1) HTML propio sin JavaScript, mismo patrón trilingüe ES/EN/BG que las
-     landings (radios + clases l-es/l-en/l-bg).
-  2) Contacto: solo WhatsApp por persona, con mensajes preescritos por idioma.
-  3) LifeWave se nombra una vez, en el contexto del ecosistema de Vasil
-     (igual que en las landings publicadas).
-  4) Testimonios: fuera de la fase 1 (van a la fase 2 con material verificado).
+  PROTOTIPO — portal principal de VasilevLegacy. vasilevlegacy.net (fase 2).
+  Casa de marca: presenta a la familia Vasilev (Vasil y Hristo Vasilev) como
+  proyecto de legado y reparte el tráfico hacia sus landings por negocio:
+  vasil.vasilevlegacy.net/landings/immunotec/ y .../landings/lifewave/ y
+  hristo.vasilevlegacy.net/landings/immunotec/. El portal no vende, no explica
+  productos y no promete ingresos ni salud: el detalle de cada negocio vive en
+  su landing. Rediseño 2026-12-01 tras adoptar el esquema de subdominios con
+  /landings/<negocio>/: fuera "Dos caminos", "Immunocal en una mirada" y el
+  timing de mercado; hero con navegación interna, directorio "Nuestras
+  páginas", valores "Cómo trabajamos" y pie simplificado (sin aviso de leche;
+  declaraciones de ingresos enlazadas en cada landing).
+  Estructura según docs/PORTAL_STRUCTURE.md (Immunotec_Analysis, 2026-12-01).
+  Decisiones confirmadas por el propietario: contacto solo WhatsApp por
+  persona; LifeWave nombrado en el directorio con su landing borrador visible;
+  testimonios para una fase posterior.
+  Retoque (2026-12-01, segunda pasada con autonomía del propietario): copy
+  desduplicado (menos nombres, marca, "familia", "legado" y "páginas"
+  repetidos), valores como tres tarjetas numeradas, directorio retitulado
+  "Elige tu proyecto" y contacto compactado.
+  Añadidos (misma segunda pasada): foto real de padre e hijo saliendo de una
+  conferencia de libertad financiera junto a "Quiénes somos" (recorte por CSS
+  centrando a las dos personas) y motor de idioma: los enlaces a las landings
+  llevan ?lang=en / ?lang=bg en sus variantes EN/BG y las cuatro páginas
+  (portal incluido) comparten el mismo script mínimo de idioma — ?lang= >
+  cookie vl-lang (compartida entre subdominios) > idioma del navegador >
+  español.
   Regla del repo: sin cifras de ingresos, sin promesas de salud ni de retorno.
 -->
 
@@ -21,11 +34,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VasilevLegacy · El legado se construye</title>
-<meta name="description" content="VasilevLegacy es el proyecto de bienestar y negocio de Vasil y Hristo Vasilev, Consultores Independientes de Immunotec. Conoce al equipo y empieza una conversación real.">
+<meta name="description" content="VasilevLegacy es el proyecto de una familia que construye un legado alrededor del bienestar: Vasil y Hristo Vasilev, con una página dedicada por negocio. Conoce al equipo y empieza una conversación real.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="bg_BG">
 <meta property="og:title" content="VasilevLegacy · El legado se construye">
-<meta property="og:description" content="El proyecto de bienestar y negocio de Vasil y Hristo Vasilev, Consultores Independientes de Immunotec. Conoce al equipo y empieza una conversación real.">
+<meta property="og:description" content="La familia Vasilev construye un legado alrededor del bienestar: Vasil y Hristo, con una página dedicada por negocio. Conoce al equipo y empieza una conversación real.">
 <!-- Dominio raíz. WhatsApp y otras redes solo leen og:image si es una URL
      absoluta. El PNG conserva el disco blanco para leerse sobre fondos
      oscuros en las tarjetas de redes. -->
@@ -194,7 +209,6 @@
   .btn-primary:hover{background:var(--primary-hover)}
   .btn-secondary{background:#fff;color:var(--navy);border:1px solid var(--border)}
   .btn-secondary:hover{background:var(--muted)}
-  .cta-note{margin-top:.9rem;font-size:.9rem;color:var(--muted-foreground)}
 
   /* tarjetas y bloques */
   .card{
@@ -224,7 +238,7 @@
   .person p{font-size:.92rem;margin-bottom:.8rem}
   .person .btn{min-height:2.6rem;padding:.35rem 1.25rem;font-size:.92rem}
 
-  /* dos caminos */
+  /* tarjetas de páginas */
   .paths{display:grid;gap:1rem}
   @media(min-width:640px){.paths{grid-template-columns:1fr 1fr}}
   .path h3{margin:.2rem 0 .5rem}
@@ -243,20 +257,16 @@
     margin-top:1rem;font-size:.9rem;color:var(--muted-foreground);
     background:var(--accent);border-radius:1.5rem;padding:1rem 1.3rem;
   }
+  .values{display:grid;gap:1rem}
+  @media(min-width:52rem){.values{grid-template-columns:repeat(3,1fr)}}
 
-  /* producto */
-  .product-img{
-    width:100%;height:auto;border-radius:1rem;
-    margin:0 auto .6rem;display:block;
-    border:1px solid var(--border);
-  }
-  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 1.1rem}
-  .chip{
-    font-size:.85rem;font-weight:600;color:var(--navy);
-    background:#fff;border-radius:999px;padding:.5rem 1rem;
-    box-shadow:0 8px 20px rgba(8,122,193,.20);
-    outline:1px solid rgba(8,122,193,.15);
-  }
+  /* quiénes somos: texto + foto de la pareja */
+  .origen-grid{display:grid;gap:1.2rem;grid-template-columns:1fr}
+  @media(min-width:52rem){.origen-grid{grid-template-columns:1fr 20rem;align-items:start}}
+  .origen-photo{margin:0}
+  .origen-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 100%;border-radius:1rem;border:1px solid var(--border);display:block}
+  .origen-photo figcaption{font-size:.8rem;color:var(--muted-foreground);margin-top:.5rem;text-align:center}
+
   ul.checks{padding-left:0;list-style:none;color:var(--muted-foreground);font-size:.95rem}
   ul.checks li{display:flex;gap:.6rem;align-items:flex-start;margin:.45rem 0}
   ul.checks li::before{
@@ -305,6 +315,40 @@
 <input class="lang-radio" type="radio" name="lang" id="lang-en">
 <input class="lang-radio" type="radio" name="lang" id="lang-bg">
 
+<!-- Motor de idioma (mismo script en las cuatro páginas): prioridad
+     ?lang=es|en|bg (parámetro explícito — anuncios de Meta, enlaces del
+     portal) > cookie vl-lang (elección manual, compartida entre los
+     subdominios de vasilevlegacy.net) > idioma del navegador (bg→en→es) >
+     español por defecto. Cambiar el selector escribe la cookie. Script
+     inline propio y mínimo, antes del primer render para evitar parpadeo. -->
+<script>
+(function(){
+  'use strict';
+  var param = (location.search.match(/[?&]lang=(es|en|bg)\b/) || [])[1];
+  var cookie = (document.cookie.match(/(?:^|;\s*)vl-lang=(es|en|bg)\b/) || [])[1];
+  var picked = null;
+  var prefs = (navigator.languages && navigator.languages.length)
+    ? navigator.languages : [navigator.language || 'es'];
+  for (var i = 0; i < prefs.length && !picked; i++) {
+    var L = String(prefs[i]).toLowerCase();
+    if (L.indexOf('bg') === 0) picked = 'bg';
+    else if (L.indexOf('en') === 0) picked = 'en';
+    else if (L.indexOf('es') === 0) picked = 'es';
+  }
+  var lang = param || cookie || picked || 'es';
+  var r = document.getElementById('lang-' + lang);
+  if (r && !r.checked) r.checked = true;
+  document.querySelectorAll('input.lang-radio').forEach(function(rad){
+    rad.addEventListener('change', function(){
+      if (rad.checked) {
+        document.cookie = 'vl-lang=' + rad.id.replace('lang-', '') +
+          ';domain=.vasilevlegacy.net;path=/;max-age=31536000;SameSite=Lax';
+      }
+    });
+  });
+})();
+</script>
+
 <div class="tricolor bg-only" aria-hidden="true"></div>
 <div class="top-bar" aria-hidden="true"></div>
 <div class="page-band" aria-hidden="true"></div>
@@ -333,72 +377,76 @@
     <div class="bg-flag bg-flag-3 bg-only" aria-hidden="true"></div>
     <div class="container">
       <img class="hero-seal" src="vasilevlegacy-sello-transparente.svg" width="480" height="480" alt="Sello de VasilevLegacy">
-      <p class="kicker"><span class="l-es" lang="es">VasilevLegacy · Una familia, un legado</span><span class="l-en" lang="en">VasilevLegacy · One family, one legacy</span><span class="l-bg" lang="bg">VasilevLegacy · Едно семейство, едно наследство</span></p>
       <h1><span class="l-es" lang="es">El legado se construye</span><span class="l-en" lang="en">Legacies are built</span><span class="l-bg" lang="bg">Наследството се изгражда</span></h1>
       <p class="hero-lede"><span class="l-es" lang="es">
-        Vasil y Hristo Vasilev construyen un proyecto de bienestar y de negocio con
-        Immunotec: formación constante, acompañamiento real y decisiones tomadas con
-        los números sobre la mesa. Bienvenido al hogar de VasilevLegacy.
+        Preparación, disciplina y cercanía con cada persona: así construimos
+        alrededor del bienestar. Los negocios crecen y cambian; la manera de
+        construir no. Esta es nuestra casa.
       </span><span class="l-en" lang="en">
-        Vasil and Hristo Vasilev are building a wellness and business project with
-        Immunotec: constant training, real support and decisions made with the
-        numbers on the table. Welcome to the home of VasilevLegacy.
+        Preparation, discipline and closeness with every person: that is how
+        we build around wellness. The businesses grow and change; the way of
+        building doesn't. This is our home.
       </span><span class="l-bg" lang="bg">
-        Васил и Христо Василев изграждат проект за благополучие и бизнес с Immunotec:
-        постоянни обучения, реална подкрепа и решения, взети с числата на масата.
-        Добре дошъл в дома на VasilevLegacy.
+        Подготовка, дисциплина и близост с всеки човек: така изграждаме около
+        благополучието. Бизнесите растат и се променят; начинът на изграждане —
+        не. Това е нашият дом.
       </span></p>
       <div class="cta-row">
-        <a class="btn btn-primary l-es" lang="es" href="https://wa.me/34670333241?text=Hola%20Vasil%2C%20vengo%20desde%20vasilevlegacy.net%20y%20quiero%20preguntarte%20sobre%20Immunotec">Habla con Vasil</a>
-        <a class="btn btn-primary l-en" lang="en" href="https://wa.me/34670333241?text=Hi%20Vasil%2C%20I%27m%20coming%20from%20vasilevlegacy.net%20and%20I%20have%20a%20question%20about%20Immunotec">Talk to Vasil</a>
-        <a class="btn btn-primary l-bg" lang="bg" href="https://wa.me/34670333241?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D0%B5%D0%B9%2C%20%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B5%2C%20%D0%B8%D0%B4%D0%B2%D0%B0%D0%BC%20%D0%BE%D1%82%20vasilevlegacy.net%20%D0%B8%20%D0%B8%D0%BC%D0%B0%D0%BC%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%20%D0%B7%D0%B0%20Immunotec">Говори с Васил</a>
-        <a class="btn btn-secondary l-es" lang="es" href="https://wa.me/34687063277?text=Hola%20Hristo%2C%20vengo%20desde%20vasilevlegacy.net%20y%20quiero%20preguntarte%20sobre%20Immunotec">Habla con Hristo</a>
-        <a class="btn btn-secondary l-en" lang="en" href="https://wa.me/34687063277?text=Hi%20Hristo%2C%20I%27m%20coming%20from%20vasilevlegacy.net%20and%20I%20have%20a%20question%20about%20Immunotec">Talk to Hristo</a>
-        <a class="btn btn-secondary l-bg" lang="bg" href="https://wa.me/34687063277?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D0%B5%D0%B9%2C%20%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%BE%2C%20%D0%B8%D0%B4%D0%B2%D0%B0%D0%BC%20%D0%BE%D1%82%20vasilevlegacy.net%20%D0%B8%20%D0%B8%D0%BC%D0%B0%D0%BC%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%20%D0%B7%D0%B0%20Immunotec">Говори с Христо</a>
+        <a class="btn btn-primary l-es" lang="es" href="#equipo">Conócenos</a>
+        <a class="btn btn-primary l-en" lang="en" href="#equipo">Meet us</a>
+        <a class="btn btn-primary l-bg" lang="bg" href="#equipo">Запознай се с нас</a>
+        <a class="btn btn-secondary l-es" lang="es" href="#paginas">Nuestros proyectos</a>
+        <a class="btn btn-secondary l-en" lang="en" href="#paginas">Our projects</a>
+        <a class="btn btn-secondary l-bg" lang="bg" href="#paginas">Нашите проекти</a>
       </div>
-      <p class="cta-note"><span class="l-es" lang="es">¿Prefieres conocerlos primero? <a class="inline-link" href="#equipo">Conoce al equipo</a></span><span class="l-en" lang="en">Would you rather meet them first? <a class="inline-link" href="#equipo">Meet the team</a></span><span class="l-bg" lang="bg">Искаш ли първо да ги опознаеш? <a class="inline-link" href="#equipo">Запознай се с екипа</a></span></p>
     </div>
   </section>
 
   <!-- ============ QUIÉNES SOMOS ============ -->
   <section>
     <div class="container">
-      <p class="kicker"><span class="l-es" lang="es">La familia</span><span class="l-en" lang="en">The family</span><span class="l-bg" lang="bg">Семейството</span></p>
+      <p class="kicker"><span class="l-es" lang="es">El origen</span><span class="l-en" lang="en">Where it began</span><span class="l-bg" lang="bg">Началото</span></p>
       <h2 class="reveal"><span class="l-es" lang="es">Quiénes somos</span><span class="l-en" lang="en">Who we are</span><span class="l-bg" lang="bg">Кои сме ние</span></h2>
-      <div class="lede" style="margin-top:1rem">
+      <div class="origen-grid" style="margin-top:1rem">
+        <div class="lede">
         <p><span class="l-es" lang="es">
           VasilevLegacy es el proyecto de una familia búlgara con base en España.
-          Vasil Vasilev desarrolla su negocio dentro de los ecosistemas corporativos
-          multinacionales de Immunotec y de LifeWave, y su foco es abrir próximamente
-          el mercado de Immunotec en Bulgaria. Su hijo Hristo Vasilev, consultor
-          independiente, combina sus estudios de psicología con la construcción de
-          su propio equipo internacional.
+          Vasil desarrolla su actividad dentro de los ecosistemas corporativos
+          multinacionales de Immunotec y de LifeWave, con la vista puesta en abrir
+          el mercado de Immunotec en Bulgaria. Su hijo Hristo combina sus estudios
+          de psicología con la construcción de su propio equipo internacional.
         </span><span class="l-en" lang="en">
           VasilevLegacy is the project of a Bulgarian family based in Spain.
-          Vasil Vasilev runs his business within the multinational corporate
-          ecosystems of Immunotec and LifeWave, and his focus is opening the
-          Immunotec market in Bulgaria soon. His son Hristo Vasilev, an independent
-          consultant, combines his psychology studies with building his own
-          international team.
+          Vasil works within the multinational corporate ecosystems of Immunotec
+          and LifeWave, with his sights set on opening the Immunotec market in
+          Bulgaria. His son Hristo combines his psychology studies with building
+          his own international team.
         </span><span class="l-bg" lang="bg">
           VasilevLegacy е проектът на българско семейство, живеещо в Испания.
-          Васил Василев развива бизнеса си в мултинационалните корпоративни
-          екосистеми на Immunotec и LifeWave, а фокусът му е скоро да отвори
-          пазара на Immunotec в България. Синът му Христо Василев, независим
-          консултант, съчетава следването си по психология с изграждането на
-          собствен международен екип.
+          Васил развива дейността си в мултинационалните корпоративни
+          екосистеми на Immunotec и LifeWave, с поглед към отварянето
+          на пазара на Immunotec в България. Синът му Христо съчетава
+          следването си по психология с изграждането на собствен международен
+          екип.
         </span></p>
         <p><span class="l-es" lang="es">
           Lo que une a los dos es la misma idea: un legado no se hereda, se
-          construye — con preparación, disciplina y trato directo con cada persona.
+          construye. Cada proyecto de bienestar y de negocio es una parte de esa
+          construcción.
         </span><span class="l-en" lang="en">
           What unites them is the same idea: a legacy is not inherited, it is
-          built — with preparation, discipline and direct contact with every
-          person.
+          built. Each wellness and business project is part of that
+          construction.
         </span><span class="l-bg" lang="bg">
-          Общата им идея е една: наследството не се наследява — то се изгражда,
-          с подготовка, дисциплина и директен контакт с всеки човек.
+          Общата им идея е една: наследството не се наследява — то се
+          изгражда. Всеки проект за благополучие и бизнес е част от това
+          изграждане.
         </span></p>
+        </div>
+        <figure class="origen-photo">
+          <img src="foto-conferencia-junts.jpeg" width="1200" height="1600" alt="Vasil y Hristo Vasilev saliendo de una conferencia de libertad financiera" loading="lazy" decoding="async">
+          <figcaption><span class="l-es" lang="es">Saliendo de una conferencia sobre libertad financiera.</span><span class="l-en" lang="en">Leaving a conference on financial freedom.</span><span class="l-bg" lang="bg">Излизаме от конференция за финансова свобода.</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -407,26 +455,26 @@
   <section id="equipo">
     <div class="container">
       <p class="kicker"><span class="l-es" lang="es">El equipo</span><span class="l-en" lang="en">The team</span><span class="l-bg" lang="bg">Екипът</span></p>
-      <h2 class="reveal"><span class="l-es" lang="es">Conoce a VasilevLegacy</span><span class="l-en" lang="en">Meet VasilevLegacy</span><span class="l-bg" lang="bg">Запознай се с VasilevLegacy</span></h2>
+      <h2 class="reveal"><span class="l-es" lang="es">Quién está al frente</span><span class="l-en" lang="en">Who leads the way</span><span class="l-bg" lang="bg">Кой стои начело</span></h2>
       <div class="science-grid" style="margin-top:1.1rem">
         <div>
           <p style="margin:0 0 .8rem"><span class="l-es" lang="es">
-            Detrás del proyecto hay un equipo con background de mentores veteranos
-            de Immunotec, casos de éxito y testimonios reales. Y a la cabeza, dos
-            personas que atienden personalmente a cada una de las suyas.
+            Detrás hay mentores veteranos del sector y un ecosistema de
+            formación continua; al frente, dos personas que atienden
+            personalmente a cada una de las suyas.
           </span><span class="l-en" lang="en">
-            Behind the project there is a team with a background of veteran
-            Immunotec mentors, success cases and real testimonials. And leading
-            it, two people who personally attend to each of their own.
+            Behind it, veteran mentors from the sector and a continuous-learning
+            ecosystem; at the front, two people who personally attend to each
+            of their own.
           </span><span class="l-bg" lang="bg">
-            Зад проекта стои екип с опит от ветерани ментори на Immunotec,
-            успешни случаи и реални свидетелства. А начело — двама души, които
-            лично се грижат за всеки свой човек.
+            Зад тях стоят ветерани ментори от сектора и екосистема за
+            непрекъснато обучение; начело — двама души, които лично се грижат
+            за всеки свой човек.
           </span></p>
           <ul class="checks">
-            <li><span class="l-es" lang="es">Mentores veteranos de Immunotec en el ecosistema del equipo</span><span class="l-en" lang="en">Veteran Immunotec mentors in the team ecosystem</span><span class="l-bg" lang="bg">Ветерани ментори на Immunotec в екосистемата на екипа</span></li>
+            <li><span class="l-es" lang="es">Mentores veteranos que acompañan al equipo desde dentro</span><span class="l-en" lang="en">Veteran mentors supporting the team from within</span><span class="l-bg" lang="bg">Ветерани ментори, които съпътстват екипа отвътре</span></li>
             <li><span class="l-es" lang="es">Formación continua en plataformas internas</span><span class="l-en" lang="en">Continuous training on internal platforms</span><span class="l-bg" lang="bg">Непрекъснато обучение във вътрешни платформи</span></li>
-            <li><span class="l-es" lang="es">Trato personal: responde una persona, no un formulario</span><span class="l-en" lang="en">Personal attention: a person answers, not a form</span><span class="l-bg" lang="bg">Лично отношение: отговаря човек, не формуляр</span></li>
+            <li><span class="l-es" lang="es">Seguimiento cercano, paso a paso, a cada persona</span><span class="l-en" lang="en">Close, step-by-step follow-up for every person</span><span class="l-bg" lang="bg">Близко проследяване, стъпка по стъпка, за всеки човек</span></li>
           </ul>
         </div>
         <figure class="team-photo">
@@ -439,9 +487,14 @@
           <img class="person-avatar" src="avatar-vasil.jpg" width="512" height="512" alt="Vasil Vasilev" loading="lazy" decoding="async">
           <div>
             <h3>Vasil Vasilev</h3>
-            <p class="person-role"><span class="l-es" lang="es">Consultor Independiente de Immunotec</span><span class="l-en" lang="en">Independent Immunotec Consultant</span><span class="l-bg" lang="bg">Независим консултант на Immunotec</span></p>
+            <p class="person-role"><span class="l-es" lang="es">Empresario Independiente · Immunotec y LifeWave</span><span class="l-en" lang="en">Independent Business Owner · Immunotec and LifeWave</span><span class="l-bg" lang="bg">Независим предприемач · Immunotec и LifeWave</span></p>
             <p><span class="l-es" lang="es">Mentor del equipo, con foco en el mercado español y en la apertura de Immunotec en Bulgaria.</span><span class="l-en" lang="en">Team mentor, focused on the Spanish market and on opening Immunotec in Bulgaria.</span><span class="l-bg" lang="bg">Ментор на екипа, с фокус върху испанския пазар и откриването на Immunotec в България.</span></p>
-            <a class="btn btn-primary" href="https://vasil.vasilevlegacy.net" target="_blank" rel="noopener"><span class="l-es" lang="es">Ver su página</span><span class="l-en" lang="en">Visit his page</span><span class="l-bg" lang="bg">Виж страницата му</span></a>
+            <a class="btn btn-primary l-es" lang="es" href="https://vasil.vasilevlegacy.net/landings/immunotec/" target="_blank" rel="noopener">Su página Immunotec</a>
+            <a class="btn btn-primary l-en" lang="en" href="https://vasil.vasilevlegacy.net/landings/immunotec/?lang=en" target="_blank" rel="noopener">His Immunotec page</a>
+            <a class="btn btn-primary l-bg" lang="bg" href="https://vasil.vasilevlegacy.net/landings/immunotec/?lang=bg" target="_blank" rel="noopener">Страницата му за Immunotec</a>
+            <a class="btn btn-secondary l-es" lang="es" href="https://vasil.vasilevlegacy.net/landings/lifewave/" target="_blank" rel="noopener">Su página LifeWave</a>
+            <a class="btn btn-secondary l-en" lang="en" href="https://vasil.vasilevlegacy.net/landings/lifewave/?lang=en" target="_blank" rel="noopener">His LifeWave page</a>
+            <a class="btn btn-secondary l-bg" lang="bg" href="https://vasil.vasilevlegacy.net/landings/lifewave/?lang=bg" target="_blank" rel="noopener">Страницата му за LifeWave</a>
           </div>
         </div>
         <div class="card person">
@@ -450,97 +503,84 @@
             <h3>Hristo Vasilev</h3>
             <p class="person-role"><span class="l-es" lang="es">Consultor Independiente de Immunotec</span><span class="l-en" lang="en">Independent Immunotec Consultant</span><span class="l-bg" lang="bg">Независим консултант на Immunotec</span></p>
             <p><span class="l-es" lang="es">Combina psicología y construcción de equipo, y te acompaña antes y después de tu pedido.</span><span class="l-en" lang="en">He combines psychology and team building, and supports you before and after your order.</span><span class="l-bg" lang="bg">Съчетава психологията с изграждането на екип и те придружава преди и след поръчката ти.</span></p>
-            <a class="btn btn-primary" href="https://hristo.vasilevlegacy.net" target="_blank" rel="noopener"><span class="l-es" lang="es">Ver su página</span><span class="l-en" lang="en">Visit his page</span><span class="l-bg" lang="bg">Виж страницата му</span></a>
+            <a class="btn btn-primary l-es" lang="es" href="https://hristo.vasilevlegacy.net/landings/immunotec/" target="_blank" rel="noopener">Su página Immunotec</a>
+            <a class="btn btn-primary l-en" lang="en" href="https://hristo.vasilevlegacy.net/landings/immunotec/?lang=en" target="_blank" rel="noopener">His Immunotec page</a>
+            <a class="btn btn-primary l-bg" lang="bg" href="https://hristo.vasilevlegacy.net/landings/immunotec/?lang=bg" target="_blank" rel="noopener">Страницата му за Immunotec</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ DOS CAMINOS ============ -->
-  <section id="caminos">
+  <!-- ============ NUESTRAS PÁGINAS ============ -->
+  <section id="paginas">
     <div class="container">
-      <p class="kicker"><span class="l-es" lang="es">Tú decides</span><span class="l-en" lang="en">You decide</span><span class="l-bg" lang="bg">Ти решаваш</span></p>
-      <h2 class="reveal"><span class="l-es" lang="es">Dos caminos, el mismo primer paso</span><span class="l-en" lang="en">Two paths, the same first step</span><span class="l-bg" lang="bg">Два пътя, една и съща първа стъпка</span></h2>
+      <p class="kicker"><span class="l-es" lang="es">Dónde empezar</span><span class="l-en" lang="en">Where to start</span><span class="l-bg" lang="bg">Откъде да започнеш</span></p>
+      <h2 class="reveal"><span class="l-es" lang="es">Elige tu proyecto</span><span class="l-en" lang="en">Choose your project</span><span class="l-bg" lang="bg">Избери своя проект</span></h2>
+      <p style="margin-top:.6rem;max-width:46rem"><span class="l-es" lang="es">Cada proyecto tiene su propia página: el producto y la conversación, directos con la persona que lo acompaña. Elige el tuyo.</span><span class="l-en" lang="en">Each project has its own page: the product and the conversation, directly with the person behind it. Choose yours.</span><span class="l-bg" lang="bg">Всеки проект има своя страница: продуктът и разговорът, директно с човека зад него. Избери своята.</span></p>
       <div class="paths" style="margin-top:1.4rem">
         <div class="card path">
-          <p class="path-tag"><span class="l-es" lang="es">Quiero ser cliente</span><span class="l-en" lang="en">I want to be a customer</span><span class="l-bg" lang="bg">Искам да бъда клиент</span></p>
-          <h3><span class="l-es" lang="es">Quiero Immunocal</span><span class="l-en" lang="en">I want Immunocal</span><span class="l-bg" lang="bg">Искам Immunocal</span></h3>
-          <p><span class="l-es" lang="es">Lo compras en el sitio oficial de la compañía, con el acompañamiento de Vasil o de Hristo antes y después de tu pedido.</span><span class="l-en" lang="en">You buy it on the company's official site, with support from Vasil or Hristo before and after your order.</span><span class="l-bg" lang="bg">Поръчваш го в официалния сайт на компанията, с подкрепата на Васил или Христо преди и след поръчката.</span></p>
-          <a class="btn btn-primary" href="#contacto"><span class="l-es" lang="es">Hablarlo con el equipo</span><span class="l-en" lang="en">Talk to the team</span><span class="l-bg" lang="bg">Поговори с екипа</span></a>
+          <p class="path-tag"><span class="l-es" lang="es">Immunotec · Vasil</span><span class="l-en" lang="en">Immunotec · Vasil</span><span class="l-bg" lang="bg">Immunotec · Васил</span></p>
+          <h3><span class="l-es" lang="es">Immunocal con Vasil</span><span class="l-en" lang="en">Immunocal with Vasil</span><span class="l-bg" lang="bg">Immunocal с Васил</span></h3>
+          <p><span class="l-es" lang="es">Producto, ciencia y el paso a cliente o negocio, explicados por una persona real, sin presión.</span><span class="l-en" lang="en">Product, science and the step to customer or business, explained by a real person, no pressure.</span><span class="l-bg" lang="bg">Продуктът, науката и стъпката към клиент или бизнес, обяснени от реален човек, без натиск.</span></p>
+          <a class="btn btn-primary l-es" lang="es" href="https://vasil.vasilevlegacy.net/landings/immunotec/" target="_blank" rel="noopener">Visitar su página</a>
+          <a class="btn btn-primary l-en" lang="en" href="https://vasil.vasilevlegacy.net/landings/immunotec/?lang=en" target="_blank" rel="noopener">Visit his page</a>
+          <a class="btn btn-primary l-bg" lang="bg" href="https://vasil.vasilevlegacy.net/landings/immunotec/?lang=bg" target="_blank" rel="noopener">Виж страницата му</a>
         </div>
         <div class="card path">
-          <p class="path-tag"><span class="l-es" lang="es">Quiero conocer el negocio</span><span class="l-en" lang="en">I want to learn about the business</span><span class="l-bg" lang="bg">Искам да науча за бизнеса</span></p>
-          <h3><span class="l-es" lang="es">Quiero un negocio con Immunotec</span><span class="l-en" lang="en">I want a business with Immunotec</span><span class="l-bg" lang="bg">Искам бизнес с Immunotec</span></h3>
-          <p><span class="l-es" lang="es">Formación gratuita, sitio web personal profesional y centro de negocios, descuento de consultor y seguimiento cercano. Lo que ocurra depende de tu actividad: no hay ingresos garantizados.</span><span class="l-en" lang="en">Free training, a professional personal website and business center, consultant discount and close support. What happens depends on your activity: there is no guaranteed income.</span><span class="l-bg" lang="bg">Безплатно обучение, професионален личен уебсайт и бизнес център, консултантска отстъпка и близко съдействие. Какво ще се случи, зависи от твоята активност: няма гарантирани доходи.</span></p>
-          <a class="btn btn-primary" href="#contacto"><span class="l-es" lang="es">Conocer cómo funciona</span><span class="l-en" lang="en">Learn how it works</span><span class="l-bg" lang="bg">Научи как работи</span></a>
+          <p class="path-tag"><span class="l-es" lang="es">LifeWave · Vasil</span><span class="l-en" lang="en">LifeWave · Vasil</span><span class="l-bg" lang="bg">LifeWave · Васил</span></p>
+          <h3><span class="l-es" lang="es">El parche X39 con Vasil</span><span class="l-en" lang="en">The X39 patch with Vasil</span><span class="l-bg" lang="bg">Патчът X39 с Васил</span></h3>
+          <p><span class="l-es" lang="es">Fototerapia patentada para el día a día, con el uso del parche y las respuestas directas por WhatsApp.</span><span class="l-en" lang="en">Patented phototherapy for everyday life, with patch usage guidance and direct answers on WhatsApp.</span><span class="l-bg" lang="bg">Патентована фототерапия за всекидневието, с упътвания за патча и директни отговори през WhatsApp.</span></p>
+          <a class="btn btn-primary l-es" lang="es" href="https://vasil.vasilevlegacy.net/landings/lifewave/" target="_blank" rel="noopener">Visitar su página</a>
+          <a class="btn btn-primary l-en" lang="en" href="https://vasil.vasilevlegacy.net/landings/lifewave/?lang=en" target="_blank" rel="noopener">Visit his page</a>
+          <a class="btn btn-primary l-bg" lang="bg" href="https://vasil.vasilevlegacy.net/landings/lifewave/?lang=bg" target="_blank" rel="noopener">Виж страницата му</a>
+        </div>
+        <div class="card path">
+          <p class="path-tag"><span class="l-es" lang="es">Immunotec · Hristo</span><span class="l-en" lang="en">Immunotec · Hristo</span><span class="l-bg" lang="bg">Immunotec · Христо</span></p>
+          <h3><span class="l-es" lang="es">Immunocal con Hristo</span><span class="l-en" lang="en">Immunocal with Hristo</span><span class="l-bg" lang="bg">Immunocal с Христо</span></h3>
+          <p><span class="l-es" lang="es">El mismo acompañamiento honesto: conocer el producto y decidir con los números sobre la mesa.</span><span class="l-en" lang="en">The same honest support: get to know the product and decide with the numbers on the table.</span><span class="l-bg" lang="bg">Същото честно съдействие: опознай продукта и реши с числата на масата.</span></p>
+          <a class="btn btn-primary l-es" lang="es" href="https://hristo.vasilevlegacy.net/landings/immunotec/" target="_blank" rel="noopener">Visitar su página</a>
+          <a class="btn btn-primary l-en" lang="en" href="https://hristo.vasilevlegacy.net/landings/immunotec/?lang=en" target="_blank" rel="noopener">Visit his page</a>
+          <a class="btn btn-primary l-bg" lang="bg" href="https://hristo.vasilevlegacy.net/landings/immunotec/?lang=bg" target="_blank" rel="noopener">Виж страницата му</a>
         </div>
       </div>
       <div class="path-note"><span class="l-es" lang="es">
-        Puedes empezar como cliente y conocer el negocio después, cuando el producto
-        ya te haya convencido. Es una forma sensata de decidir.
+        En cada página decides tú: empezar como cliente o conocer el negocio.
+        Ambas conversaciones empiezan igual, con un mensaje directo.
       </span><span class="l-en" lang="en">
-        You can start as a customer and learn about the business later, once the
-        product has convinced you. It is a sensible way to decide.
+        On each page you decide: start as a customer or learn about the
+        business. Both conversations start the same way, with a direct message.
       </span><span class="l-bg" lang="bg">
-        Можеш да започнеш като клиент и да научиш за бизнеса после, когато продуктът
-        вече те е убедил. Това е разумен начин да решиш.
+        На всяка страница ти решаваш: да започнеш като клиент или да научиш за
+        бизнеса. И двата разговора започват по един и същ начин — с директно
+        съобщение.
       </span></div>
     </div>
   </section>
 
-  <!-- ============ IMMUNOCAL EN UNA MIRADA ============ -->
-  <section id="immunocal">
-    <div class="container">
-      <p class="kicker"><span class="l-es" lang="es">El producto</span><span class="l-en" lang="en">The product</span><span class="l-bg" lang="bg">Продуктът</span></p>
-      <h2 class="reveal"><span class="l-es" lang="es">Immunocal en una mirada</span><span class="l-en" lang="en">Immunocal at a glance</span><span class="l-bg" lang="bg">Immunocal с един поглед</span></h2>
-      <div class="card" style="margin-top:1.25rem">
-        <img class="product-img" src="immunocal-box.jpg" width="1080" height="661" alt="Caja oficial de Immunocal, precursor de glutatión de Immunotec" loading="lazy" decoding="async">
-        <p class="footnote" style="text-align:center;margin-bottom:1.25rem"><span class="l-es" lang="es">Imagen del envase oficial de Immunocal (en inglés).</span><span class="l-en" lang="en">Image of the official Immunocal container (in English).</span><span class="l-bg" lang="bg">Изображение на официалната опаковка на Immunocal (на английски).</span></p>
-        <p><span class="l-es" lang="es">
-          Immunocal es un suplemento alimenticio de Immunotec: proteína de suero de
-          leche aislada que se mezcla con agua, leche o zumo y forma parte del día a
-          día. La proteína contribuye al aumento y a la conservación de la masa
-          muscular y al mantenimiento de los huesos en condiciones normales.
-        </span><span class="l-en" lang="en">
-          Immunocal is a dietary supplement by Immunotec: isolated whey protein that
-          mixes with water, milk or juice and becomes part of your daily routine.
-          Protein contributes to the growth and maintenance of muscle mass and to
-          the maintenance of normal bones.
-        </span><span class="l-bg" lang="bg">
-          Immunocal е хранителна добавка на Immunotec: изолиран протеин от суроватка,
-          който се смесва с вода, мляко или сок и става част от ежедневието. Протеинът
-          допринася за изграждането и поддържането на мускулната маса и за
-          поддържането на костите в нормално състояние.
-        </span></p>
-        <div class="chips">
-          <span class="chip"><span class="l-es" lang="es">Proteína de suero de leche</span><span class="l-en" lang="en">Whey protein</span><span class="l-bg" lang="bg">Протеин от суроватка</span></span>
-          <span class="chip"><span class="l-es" lang="es">Se mezcla con líquidos</span><span class="l-en" lang="en">Mixes with liquids</span><span class="l-bg" lang="bg">Смесва се с течности</span></span>
-          <span class="chip"><span class="l-es" lang="es">Uso diario</span><span class="l-en" lang="en">Daily use</span><span class="l-bg" lang="bg">Ежедневна употреба</span></span>
-        </div>
-        <p class="footnote"><span class="l-es" lang="es">La ciencia del glutatión y el modo de empleo, en detalle, en las páginas personales del equipo.</span><span class="l-en" lang="en">The science of glutathione and how to take it, in detail, on the team's personal pages.</span><span class="l-bg" lang="bg">Науката за глутатиона и начинът на приемане, в подробности, на личните страници на екипа.</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ MOMENTO DEL MERCADO ============ -->
+  <!-- ============ CÓMO TRABAJAMOS ============ -->
   <section>
     <div class="container">
-      <p class="kicker"><span class="l-es" lang="es">El momento</span><span class="l-en" lang="en">The moment</span><span class="l-bg" lang="bg">Моментът</span></p>
-      <h2 class="reveal"><span class="l-es" lang="es">El momento es ahora</span><span class="l-en" lang="en">The time is now</span><span class="l-bg" lang="bg">Моментът е сега</span></h2>
-      <p class="lede" style="margin-top:1rem;max-width:46rem"><span class="l-es" lang="es">
-        El mercado español se fortalece y el mercado de Bulgaria se abrirá pronto.
-        Quien empieza ahora lo hace donde el proyecto crece, con el equipo cerca y
-        la formación disponible desde el primer día.
-      </span><span class="l-en" lang="en">
-        The Spanish market is growing stronger and the Bulgarian market will open
-        soon. Starting now means joining where the project is growing, with the
-        team close by and the training available from day one.
-      </span><span class="l-bg" lang="bg">
-        Испанският пазар се укрепва, а пазарът в България ще се отвори скоро. Да
-        започнеш сега значи да се включиш там, където проектът расте, с екипа до
-        теб и обучения на разположение от първия ден.
-      </span></p>
+      <p class="kicker"><span class="l-es" lang="es">Nuestra manera</span><span class="l-en" lang="en">Our way</span><span class="l-bg" lang="bg">Начинът ни</span></p>
+      <h2 class="reveal"><span class="l-es" lang="es">Cómo trabajamos</span><span class="l-en" lang="en">How we work</span><span class="l-bg" lang="bg">Как работим</span></h2>
+      <p style="margin-top:.6rem"><span class="l-es" lang="es">Tres principios, sin letra pequeña:</span><span class="l-en" lang="en">Three principles, no fine print:</span><span class="l-bg" lang="bg">Три принципа, без дребен шрифт:</span></p>
+      <div class="values" style="margin-top:1.2rem">
+        <div class="card path value">
+          <p class="path-tag">01</p>
+          <h3><span class="l-es" lang="es">Preparación</span><span class="l-en" lang="en">Preparation</span><span class="l-bg" lang="bg">Подготовка</span></h3>
+          <p><span class="l-es" lang="es">Se aprende desde el primer día: el método se practica, no se improvisa.</span><span class="l-en" lang="en">Learning starts on day one: the method is practiced, never improvised.</span><span class="l-bg" lang="bg">Ученето започва от първия ден: методът се практикува, не се импровизира.</span></p>
+        </div>
+        <div class="card path value">
+          <p class="path-tag">02</p>
+          <h3><span class="l-es" lang="es">Disciplina</span><span class="l-en" lang="en">Discipline</span><span class="l-bg" lang="bg">Дисциплина</span></h3>
+          <p><span class="l-es" lang="es">Los números sobre la mesa y los compromisos por escrito antes de tomar ninguna decisión.</span><span class="l-en" lang="en">The numbers on the table and commitments in writing before any decision is made.</span><span class="l-bg" lang="bg">Числата на масата и ангажиментите писмено, преди да се вземе каквото и да е решение.</span></p>
+        </div>
+        <div class="card path value">
+          <p class="path-tag">03</p>
+          <h3><span class="l-es" lang="es">Trato directo</span><span class="l-en" lang="en">Direct attention</span><span class="l-bg" lang="bg">Директен контакт</span></h3>
+          <p><span class="l-es" lang="es">Una persona real te atiende; sin intermediarios ni respuestas automáticas.</span><span class="l-en" lang="en">A real person attends you; no middlemen, no automated replies.</span><span class="l-bg" lang="bg">Реален човек е до теб; без посредници и без автоматични отговори.</span></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -551,20 +591,20 @@
       <h2 class="reveal"><span class="l-es" lang="es">Empieza una conversación</span><span class="l-en" lang="en">Start a conversation</span><span class="l-bg" lang="bg">Започни разговор</span></h2>
       <div class="contact-cards" style="margin-top:1.4rem">
         <div class="card path">
-          <p class="path-tag"><span class="l-es" lang="es">Con Vasil</span><span class="l-en" lang="en">With Vasil</span><span class="l-bg" lang="bg">С Васил</span></p>
-          <h3><span class="l-es" lang="es">Habla con Vasil Vasilev</span><span class="l-en" lang="en">Talk to Vasil Vasilev</span><span class="l-bg" lang="bg">Говори с Васил Василев</span></h3>
-          <p><span class="l-es" lang="es">Cuéntale qué te interesa: el producto, el negocio o la apertura de Bulgaria.</span><span class="l-en" lang="en">Tell him what interests you: the product, the business or the opening of Bulgaria.</span><span class="l-bg" lang="bg">Разкажи какво те интересува: продуктът, бизнесът или откриването на България.</span></p>
-          <a class="btn btn-primary l-es" lang="es" href="https://wa.me/34670333241?text=Hola%20Vasil%2C%20vengo%20desde%20vasilevlegacy.net%20y%20quiero%20preguntarte%20sobre%20Immunotec">Escribir por WhatsApp</a>
-          <a class="btn btn-primary l-en" lang="en" href="https://wa.me/34670333241?text=Hi%20Vasil%2C%20I%27m%20coming%20from%20vasilevlegacy.net%20and%20I%20have%20a%20question%20about%20Immunotec">Message on WhatsApp</a>
-          <a class="btn btn-primary l-bg" lang="bg" href="https://wa.me/34670333241?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D0%B5%D0%B9%2C%20%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B5%2C%20%D0%B8%D0%B4%D0%B2%D0%B0%D0%BC%20%D0%BE%D1%82%20vasilevlegacy.net%20%D0%B8%20%D0%B8%D0%BC%D0%B0%D0%BC%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%20%D0%B7%D0%B0%20Immunotec">Пиши през WhatsApp</a>
+          <p class="path-tag"><span class="l-es" lang="es">WhatsApp</span><span class="l-en" lang="en">WhatsApp</span><span class="l-bg" lang="bg">WhatsApp</span></p>
+          <h3><span class="l-es" lang="es">Con Vasil</span><span class="l-en" lang="en">With Vasil</span><span class="l-bg" lang="bg">С Васил</span></h3>
+          <p><span class="l-es" lang="es">Cuéntale qué te interesa: bienestar o negocio, en cualquiera de sus proyectos.</span><span class="l-en" lang="en">Tell him what interests you: wellness or business, on any of his projects.</span><span class="l-bg" lang="bg">Разкажи какво те интересува: благополучие или бизнес, в който и да е от неговите проекти.</span></p>
+          <a class="btn btn-primary l-es" lang="es" href="https://wa.me/34670333241?text=Hola%20Vasil%2C%20vengo%20desde%20vasilevlegacy.net%20y%20quiero%20preguntarte">Escribir por WhatsApp</a>
+          <a class="btn btn-primary l-en" lang="en" href="https://wa.me/34670333241?text=Hi%20Vasil%2C%20I%27m%20coming%20from%20vasilevlegacy.net%20and%20I%20have%20a%20question">Message on WhatsApp</a>
+          <a class="btn btn-primary l-bg" lang="bg" href="https://wa.me/34670333241?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D0%B5%D0%B9%2C%20%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B5%2C%20%D0%B8%D0%B4%D0%B2%D0%B0%D0%BC%20%D0%BE%D1%82%20vasilevlegacy.net%20%D0%B8%20%D0%B8%D0%BC%D0%B0%D0%BC%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81">Пиши през WhatsApp</a>
         </div>
         <div class="card path">
-          <p class="path-tag"><span class="l-es" lang="es">Con Hristo</span><span class="l-en" lang="en">With Hristo</span><span class="l-bg" lang="bg">С Христо</span></p>
-          <h3><span class="l-es" lang="es">Habla con Hristo Vasilev</span><span class="l-en" lang="en">Talk to Hristo Vasilev</span><span class="l-bg" lang="bg">Говори с Христо Василев</span></h3>
-          <p><span class="l-es" lang="es">Cuéntale qué te interesa: probar Immunocal o conocer cómo funciona el negocio.</span><span class="l-en" lang="en">Tell him what interests you: trying Immunocal or learning how the business works.</span><span class="l-bg" lang="bg">Разкажи какво те интересува: да пробваш Immunocal или да научиш как работи бизнесът.</span></p>
-          <a class="btn btn-primary l-es" lang="es" href="https://wa.me/34687063277?text=Hola%20Hristo%2C%20vengo%20desde%20vasilevlegacy.net%20y%20quiero%20preguntarte%20sobre%20Immunotec">Escribir por WhatsApp</a>
-          <a class="btn btn-primary l-en" lang="en" href="https://wa.me/34687063277?text=Hi%20Hristo%2C%20I%27m%20coming%20from%20vasilevlegacy.net%20and%20I%20have%20a%20question%20about%20Immunotec">Message on WhatsApp</a>
-          <a class="btn btn-primary l-bg" lang="bg" href="https://wa.me/34687063277?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D0%B5%D0%B9%2C%20%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%BE%2C%20%D0%B8%D0%B4%D0%B2%D0%B0%D0%BC%20%D0%BE%D1%82%20vasilevlegacy.net%20%D0%B8%20%D0%B8%D0%BC%D0%B0%D0%BC%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%20%D0%B7%D0%B0%20Immunotec">Пиши през WhatsApp</a>
+          <p class="path-tag"><span class="l-es" lang="es">WhatsApp</span><span class="l-en" lang="en">WhatsApp</span><span class="l-bg" lang="bg">WhatsApp</span></p>
+          <h3><span class="l-es" lang="es">Con Hristo</span><span class="l-en" lang="en">With Hristo</span><span class="l-bg" lang="bg">С Христо</span></h3>
+          <p><span class="l-es" lang="es">Cuéntale qué te interesa: el producto o cómo funciona el negocio.</span><span class="l-en" lang="en">Tell him what interests you: the product or how the business works.</span><span class="l-bg" lang="bg">Разкажи какво те интересува: продуктът или как работи бизнесът.</span></p>
+          <a class="btn btn-primary l-es" lang="es" href="https://wa.me/34687063277?text=Hola%20Hristo%2C%20vengo%20desde%20vasilevlegacy.net%20y%20quiero%20preguntarte">Escribir por WhatsApp</a>
+          <a class="btn btn-primary l-en" lang="en" href="https://wa.me/34687063277?text=Hi%20Hristo%2C%20I%27m%20coming%20from%20vasilevlegacy.net%20and%20I%20have%20a%20question">Message on WhatsApp</a>
+          <a class="btn btn-primary l-bg" lang="bg" href="https://wa.me/34687063277?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D0%B5%D0%B9%2C%20%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%BE%2C%20%D0%B8%D0%B4%D0%B2%D0%B0%D0%BC%20%D0%BE%D1%82%20vasilevlegacy.net%20%D0%B8%20%D0%B8%D0%BC%D0%B0%D0%BC%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81">Пиши през WhatsApp</a>
         </div>
       </div>
       <ul class="trust">
@@ -585,42 +625,33 @@
     for each person depending on their body.</span><span class="l-bg" lang="bg">Продукти за общо благополучие. Не са лекарства и не диагностицират, лекуват
     или предотвратяват болести. В тялото не влиза нищо фармакологично. Опитът е
     различен за всеки човек според тялото му.</span></p>
-    <p><span class="l-es" lang="es">Immunocal contiene proteína de leche: no lo uses si tienes alergia a la
-    leche o a sus derivados. Si tienes alguna condición de salud, estás embarazada
-    o en período de lactancia, o vas a dárselo a un niño, consulta antes con un
-    profesional sanitario. Sigue las instrucciones de preparación del envase.</span><span class="l-en" lang="en">Immunocal contains milk protein: do not use it if you are allergic to
-    milk or its derivatives. If you have a health condition, are pregnant or
-    breastfeeding, or will give it to a child, consult a healthcare professional
-    first. Follow the preparation instructions on the container.</span><span class="l-bg" lang="bg">Immunocal съдържа протеин от мляко: не го използвай, ако имаш алергия
-    към мляко или негови производни. Ако имаш здравословно състояние, си
-    бременна или кърмиш, или ще го даваш на дете, консултирай се предварително
-    със здравен специалист. Следвай инструкциите за приготвяне от опаковката.</span></p>
     <p><span class="l-es" lang="es">No hay ingresos garantizados ni tiempos de retorno, y una compra o una
     inscripción nunca deben hacerse con dinero que no puedas permitirte arriesgar.
-    Los beneficios y cifras mencionados en esta página son afirmaciones de la
-    compañía citadas en sus presentaciones oficiales. Antes de decidir, puedes leer
-    la declaración de ingresos oficial (mercado EE. UU., en español):
-    <a class="inline-link" href="https://cdn.immunotec.com/docs/Agrmts/es/US/IncomeDisclosure-2026-es-US.pdf" target="_blank" rel="noopener">declaración de ingresos oficial</a>.</span><span class="l-en" lang="en">There is no guaranteed income and no payback timelines, and a purchase
+    Los beneficios y cifras mencionados en esta página son afirmaciones de las
+    compañías citadas en sus presentaciones oficiales. Cada compañía publica su
+    declaración de ingresos oficial y está enlazada en su página; si no la ves,
+    pídesela a la persona con la que hables.</span><span class="l-en" lang="en">There is no guaranteed income and no payback timelines, and a purchase
     or sign-up should never be made with money you cannot afford to risk. The
     benefits and figures mentioned on this page are company statements quoted
-    in its official presentations. Before deciding, you can read the official
-    income disclosure (U.S. market, in Spanish):
-    <a class="inline-link" href="https://cdn.immunotec.com/docs/Agrmts/es/US/IncomeDisclosure-2026-es-US.pdf" target="_blank" rel="noopener">official income disclosure</a>.</span><span class="l-bg" lang="bg">Няма гарантирани доходи и няма срокове за възвръщаемост, а покупка или
+    in official presentations. Each company publishes its official income
+    disclosure and it is linked on its page; if you cannot find it, ask the
+    person you are talking to.</span><span class="l-bg" lang="bg">Няма гарантирани доходи и няма срокове за възвръщаемост, а покупка или
     регистрация никога не трябва да се правят с пари, които не можеш да си
     позволиш да рискуваш. Споменатите на тази страница ползи и цифри са
-    твърдения на компанията, цитирани в официалните ѝ представяния. Преди да
-    решиш, можеш да прочетеш официалната декларация за доходите (пазар САЩ,
-    на испански):
-    <a class="inline-link" href="https://cdn.immunotec.com/docs/Agrmts/es/US/IncomeDisclosure-2026-es-US.pdf" target="_blank" rel="noopener">официална декларация за доходите</a>.</span></p>
-    <p><span class="l-es" lang="es">Vasil Vasilev y Hristo Vasilev son Empresarios Independientes de
-    Immunotec y pueden ganar comisiones por las ventas. No son empleados de la
-    compañía.</span><span class="l-en" lang="en">Vasil Vasilev and Hristo Vasilev are Independent Business Owners with
-    Immunotec and may earn commissions on sales. They are not company employees.</span><span class="l-bg" lang="bg">Васил Василев и Христо Василев са независими предприемачи на Immunotec
-    и могат да печелят комисиони от продажбите. Не са служители на компанията.</span></p>
-    <p><span class="l-es" lang="es">La marca Immunotec es de su compañía; VasilevLegacy es la plataforma de
-    la familia Vasilev. Las páginas personales del equipo: <a class="inline-link" href="https://vasil.vasilevlegacy.net" target="_blank" rel="noopener">vasil.vasilevlegacy.net</a> · <a class="inline-link" href="https://hristo.vasilevlegacy.net" target="_blank" rel="noopener">hristo.vasilevlegacy.net</a></span><span class="l-en" lang="en">The Immunotec brand belongs to its company; VasilevLegacy is the Vasilev
-    family's platform. The team's personal pages: <a class="inline-link" href="https://vasil.vasilevlegacy.net" target="_blank" rel="noopener">vasil.vasilevlegacy.net</a> · <a class="inline-link" href="https://hristo.vasilevlegacy.net" target="_blank" rel="noopener">hristo.vasilevlegacy.net</a></span><span class="l-bg" lang="bg">Марката Immunotec принадлежи на компанията си; VasilevLegacy е платформата
-    на семейство Василев. Личните страници на екипа: <a class="inline-link" href="https://vasil.vasilevlegacy.net" target="_blank" rel="noopener">vasil.vasilevlegacy.net</a> · <a class="inline-link" href="https://hristo.vasilevlegacy.net" target="_blank" rel="noopener">hristo.vasilevlegacy.net</a></span></p>
+    твърдения на компаниите, цитирани в официалните им представяния. Всяка
+    компания публикува официална декларация за доходите и тя е поставена на
+    страницата ѝ; ако не я виждаш, поискай я от човека, с когото говориш.</span></p>
+    <p><span class="l-es" lang="es">Vasil Vasilev es Empresario Independiente de Immunotec y de LifeWave,
+    y Hristo Vasilev de Immunotec. Pueden ganar comisiones por las ventas. No
+    son empleados de las compañías.</span><span class="l-en" lang="en">Vasil Vasilev is an Independent Business Owner with Immunotec and
+    LifeWave, and Hristo Vasilev with Immunotec. They may earn commissions on
+    sales. They are not company employees.</span><span class="l-bg" lang="bg">Васил Василев е независим предприемач на Immunotec и LifeWave, а Христо
+    Василев — на Immunotec. Могат да печелят комисиони от продажбите. Не са
+    служители на компаниите.</span></p>
+    <p><span class="l-es" lang="es">Las marcas Immunotec y LifeWave son de sus compañías; VasilevLegacy es
+    la plataforma de la familia Vasilev. Las páginas del equipo: <a class="inline-link" href="https://vasil.vasilevlegacy.net/landings/immunotec/" target="_blank" rel="noopener">vasil · immunotec</a> · <a class="inline-link" href="https://vasil.vasilevlegacy.net/landings/lifewave/" target="_blank" rel="noopener">vasil · lifewave</a> · <a class="inline-link" href="https://hristo.vasilevlegacy.net/landings/immunotec/" target="_blank" rel="noopener">hristo · immunotec</a></span><span class="l-en" lang="en">The Immunotec and LifeWave brands belong to their companies; VasilevLegacy
+    is the Vasilev family's platform. The team's pages: <a class="inline-link" href="https://vasil.vasilevlegacy.net/landings/immunotec/?lang=en" target="_blank" rel="noopener">vasil · immunotec</a> · <a class="inline-link" href="https://vasil.vasilevlegacy.net/landings/lifewave/?lang=en" target="_blank" rel="noopener">vasil · lifewave</a> · <a class="inline-link" href="https://hristo.vasilevlegacy.net/landings/immunotec/?lang=en" target="_blank" rel="noopener">hristo · immunotec</a></span><span class="l-bg" lang="bg">Марките Immunotec и LifeWave принадлежат на своите компании; VasilevLegacy
+    е платформата на семейство Василев. Страниците на екипа: <a class="inline-link" href="https://vasil.vasilevlegacy.net/landings/immunotec/?lang=bg" target="_blank" rel="noopener">vasil · immunotec</a> · <a class="inline-link" href="https://vasil.vasilevlegacy.net/landings/lifewave/?lang=bg" target="_blank" rel="noopener">vasil · lifewave</a> · <a class="inline-link" href="https://hristo.vasilevlegacy.net/landings/immunotec/?lang=bg" target="_blank" rel="noopener">hristo · immunotec</a></span></p>
   </div>
 </footer>
 

@@ -7,7 +7,9 @@ https://vasilevlegacy.net vía GitHub Pages.
 ## Reglas
 
 - `main` se publica directamente en producción: todo push llega a la web.
-- Sin JavaScript, sin trackers, sin promesas de ingresos ni de salud.
+- Sin frameworks ni trackers; solo scripts inline propios y mínimos (el
+  motor de idioma de las cuatro páginas). Sin promesas de ingresos ni de
+  salud.
 - Los textos existen en tres idiomas (clases `l-es`, `l-en`, `l-bg`):
   cualquier edición de contenido se hace en los tres idiomas a la vez.
 - og:url, og:image y canonical apuntan a `https://vasilevlegacy.net/`.
